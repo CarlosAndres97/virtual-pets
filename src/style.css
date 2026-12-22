@@ -1,0 +1,27 @@
+html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; user-select: none; }
+#ball, #shadow, #bubble, .particle { position: absolute; left: 0; top: 0; }
+#shadow { border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.4), transparent); }
+body.hover { cursor: grab; }
+body.drag { cursor: grabbing; }
+
+#bubble {
+  max-width: 220px; width: max-content; box-sizing: border-box; padding: 9px 14px;
+  border: 2px solid #26313f; border-radius: 16px; background: #fffdf7; color: #26313f;
+  font: 600 14px/1.35 "Segoe UI", sans-serif; text-wrap: balance; text-align: center;
+  opacity: 0; transition: opacity .2s; pointer-events: none;
+}
+#bubble.show { opacity: 1; }
+#bubble::after {
+  content: ""; position: absolute; left: var(--tail, 50%); bottom: -8px; width: 11px; height: 11px;
+  margin-left: -7px; background: inherit; border: solid #26313f; border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+
+.particle { pointer-events: none; font: 700 20px "Segoe UI", sans-serif; animation: rise 1.7s ease-out forwards; }
+.heart { color: #ff5c7c; }
+.zzz { color: #6f8fd8; animation-duration: 2.8s; text-shadow: 0 0 3px #fff; }
+.note { color: #22a06b; text-shadow: 0 0 3px #fff; }
+@keyframes rise {
+  0% { opacity: 0; translate: 0 0; scale: .5; }
+  20% { opacity: 1; }
+  100% { opacity: 0; translate: var(--dx) -70px; scale: 1.25; }
+}

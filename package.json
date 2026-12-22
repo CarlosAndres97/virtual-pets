@@ -1,0 +1,15 @@
+{
+  "name": "mascota-virtual",
+  "version": "1.0.0",
+  "description": "Un balón de fútbol tierno que vive en tu escritorio",
+  "main": "src/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}
